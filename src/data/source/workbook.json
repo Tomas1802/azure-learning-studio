@@ -1,0 +1,593 @@
+{
+  "sourceFile": "az104-plan.xlsx",
+  "sheets": [
+    "Plan diario",
+    "Resumen",
+    "Recursos",
+    "Registro de errores"
+  ],
+  "lessons": [
+    {
+      "day": 1,
+      "area": "Identidades",
+      "topic": "Diagnóstico AZ-104",
+      "objective": "Haz el simulacro inicial y anota tus tres temas más débiles.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 5
+    },
+    {
+      "day": 2,
+      "area": "Identidades",
+      "topic": "Microsoft Entra ID",
+      "objective": "Comprende cómo se organizan los usuarios y recursos en Azure.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/understand-azure-active-directory/",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 6
+    },
+    {
+      "day": 3,
+      "area": "Identidades",
+      "topic": "Usuarios y grupos",
+      "objective": "Aprende a crear usuarios, grupos y configurar recuperación de contraseñas.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/create-configure-manage-identities/",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/allow-users-reset-their-password/",
+      "requirement": "P1/P2 para opciones avanzadas",
+      "status": "Pendiente",
+      "sourceRow": 7
+    },
+    {
+      "day": 4,
+      "area": "Identidades",
+      "topic": "Lab 01: identidades",
+      "objective": "Crea un usuario y un grupo de prueba en Entra ID.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_01-Manage_Entra_ID_Identities.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/create-configure-manage-identities/",
+      "requirement": "Permisos/tenant necesarios",
+      "status": "Pendiente",
+      "sourceRow": 8
+    },
+    {
+      "day": 5,
+      "area": "Identidades",
+      "topic": "RBAC y scopes",
+      "objective": "Identifica qué roles RBAC dar y dónde asignarlos.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/secure-azure-resources-with-rbac/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_02a_Manage_Subscriptions_and_RBAC_Entra.html",
+      "requirement": "Asignación exige permisos",
+      "status": "Pendiente",
+      "sourceRow": 9
+    },
+    {
+      "day": 6,
+      "area": "Gobernanza",
+      "topic": "Lab 02a: RBAC",
+      "objective": "Practica asignar y verificar permisos RBAC.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_02a_Manage_Subscriptions_and_RBAC_Entra.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/secure-azure-resources-with-rbac/",
+      "requirement": "Permisos elevados posibles",
+      "status": "Pendiente",
+      "sourceRow": 10
+    },
+    {
+      "day": 7,
+      "area": "Gobernanza",
+      "topic": "Policy, tags y locks",
+      "objective": "Compara Azure Policy, etiquetas y bloqueos de recursos.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/sovereignty-policy-initiatives/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 11
+    },
+    {
+      "day": 8,
+      "area": "Gobernanza",
+      "topic": "Lab 02b: políticas",
+      "objective": "Aplica una política y comprueba si los recursos la cumplen.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_02b-Manage_Governance_via_Azure_Policy.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/sovereignty-policy-initiatives/",
+      "requirement": "Suscripción necesaria",
+      "status": "Pendiente",
+      "sourceRow": 12
+    },
+    {
+      "day": 9,
+      "area": "Gobernanza",
+      "topic": "Cost Management",
+      "objective": "Consulta costos y configura un presupuesto con alertas.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/analyze-costs-create-budgets-azure-cost-management/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Acceso billing opcional",
+      "status": "Pendiente",
+      "sourceRow": 13
+    },
+    {
+      "day": 10,
+      "area": "Gobernanza",
+      "topic": "Repaso de gobernanza",
+      "objective": "Repasa gobernanza y resuelve preguntas de práctica.",
+      "primaryUrl": "https://www.youtube.com/watch?v=0Knf9nub4-k",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Video anterior a 2026",
+      "status": "Pendiente",
+      "sourceRow": 14
+    },
+    {
+      "day": 11,
+      "area": "Cómputo e IaC",
+      "topic": "Cloud Shell y CLI",
+      "objective": "Practica comandos básicos con Azure CLI y Cloud Shell.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-cloud-shell/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Cloud Shell puede usar storage",
+      "status": "Pendiente",
+      "sourceRow": 15
+    },
+    {
+      "day": 12,
+      "area": "Cómputo e IaC",
+      "topic": "ARM y Bicep",
+      "objective": "Comprende plantillas ARM y Bicep y sus parámetros.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/create-azure-resource-manager-template-vs-code/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_03b-Manage_Azure_Resources_by_Using_ARM_Templates.html",
+      "requirement": "Gratis sin despliegue",
+      "status": "Pendiente",
+      "sourceRow": 16
+    },
+    {
+      "day": 13,
+      "area": "Cómputo e IaC",
+      "topic": "Lab 03: ARM",
+      "objective": "Despliega o valida una plantilla ARM y revisa el resultado.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_03b-Manage_Azure_Resources_by_Using_ARM_Templates.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/create-azure-resource-manager-template-vs-code/",
+      "requirement": "Cargos posibles",
+      "status": "Pendiente",
+      "sourceRow": 17
+    },
+    {
+      "day": 14,
+      "area": "Cómputo e IaC",
+      "topic": "VM y disponibilidad",
+      "objective": "Compara tamaños, discos y opciones de disponibilidad de máquinas virtuales.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-virtual-machines/",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-virtual-machine-availability/",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 18
+    },
+    {
+      "day": 15,
+      "area": "Cómputo e IaC",
+      "topic": "Lab 08: VMs",
+      "objective": "Crea una VM de prueba, compruébala y elimina sus recursos.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_08-Manage_Virtual_Machines.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-virtual-machines/",
+      "requirement": "VM genera cargos",
+      "status": "Pendiente",
+      "sourceRow": 19
+    },
+    {
+      "day": 16,
+      "area": "Apps y contenedores",
+      "topic": "App Service Plans",
+      "objective": "Compara planes y opciones de escalado de App Service.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-app-service-plans/",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-azure-app-services/",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 20
+    },
+    {
+      "day": 17,
+      "area": "Apps y contenedores",
+      "topic": "App Service",
+      "objective": "Aprende a configurar Web Apps, despliegues y slots.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-azure-app-services/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_09a-Implement_Web_Apps.html",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 21
+    },
+    {
+      "day": 18,
+      "area": "Apps y contenedores",
+      "topic": "Lab 09a: Web Apps",
+      "objective": "Despliega una Web App de prueba y revisa sus registros.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_09a-Implement_Web_Apps.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-azure-app-services/",
+      "requirement": "App Service puede cobrar",
+      "status": "Pendiente",
+      "sourceRow": 22
+    },
+    {
+      "day": 19,
+      "area": "Apps y contenedores",
+      "topic": "Azure Container Instances",
+      "objective": "Compara ACI, Container Apps y App Service.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-azure-container-instances/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_09b-Implement_Azure_Container_Instances.html",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 23
+    },
+    {
+      "day": 20,
+      "area": "Apps y contenedores",
+      "topic": "Labs 09b y 09c",
+      "objective": "Ejecuta un contenedor en Azure y revisa su configuración.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_09b-Implement_Azure_Container_Instances.html",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_09c-Implement-Azure-Container-Apps.html",
+      "requirement": "Servicios con cargos",
+      "status": "Pendiente",
+      "sourceRow": 24
+    },
+    {
+      "day": 21,
+      "area": "Almacenamiento",
+      "topic": "Storage Accounts",
+      "objective": "Compara los tipos de cuentas y la redundancia de Azure Storage.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-storage-accounts/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_07-Manage_Azure_Storage.html",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 25
+    },
+    {
+      "day": 22,
+      "area": "Almacenamiento",
+      "topic": "Blob y lifecycle",
+      "objective": "Diseña reglas para guardar y mover blobs entre niveles.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-blob-storage/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 26
+    },
+    {
+      "day": 23,
+      "area": "Almacenamiento",
+      "topic": "Seguridad de Storage",
+      "objective": "Aprende a proteger Storage con permisos y tokens SAS.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-storage-security/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_07-Manage_Azure_Storage.html",
+      "requirement": "Sin secretos reales",
+      "status": "Pendiente",
+      "sourceRow": 27
+    },
+    {
+      "day": 24,
+      "area": "Almacenamiento",
+      "topic": "Azure Files",
+      "objective": "Compara Azure Files y Blob Storage y sus usos.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-azure-files-file-sync/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_07-Manage_Azure_Storage.html",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 28
+    },
+    {
+      "day": 25,
+      "area": "Almacenamiento",
+      "topic": "Lab 07: Storage",
+      "objective": "Crea Storage de prueba, sube un archivo y comprueba el acceso.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_07-Manage_Azure_Storage.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-storage-security/",
+      "requirement": "Pequeños cargos posibles",
+      "status": "Pendiente",
+      "sourceRow": 29
+    },
+    {
+      "day": 26,
+      "area": "Redes básicas",
+      "topic": "VNet y CIDR",
+      "objective": "Diseña una red virtual con subredes y rangos IP adecuados.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-virtual-networks/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_04-Implement_Virtual_Networking.html",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 30
+    },
+    {
+      "day": 27,
+      "area": "Redes básicas",
+      "topic": "Lab 04: networking",
+      "objective": "Crea VNets y subredes y comprueba su conectividad.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_04-Implement_Virtual_Networking.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-virtual-networks/",
+      "requirement": "Cargos según recursos",
+      "status": "Pendiente",
+      "sourceRow": 31
+    },
+    {
+      "day": 28,
+      "area": "Redes básicas",
+      "topic": "NSG y ASG",
+      "objective": "Configura reglas NSG y explica cuáles tienen prioridad.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-network-security-groups/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_04-Implement_Virtual_Networking.html",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 32
+    },
+    {
+      "day": 29,
+      "area": "Redes básicas",
+      "topic": "Peering y routing",
+      "objective": "Diseña una red hub-spoke con peering y rutas.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/configure-vnet-peering/",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/control-network-traffic-flow-with-routes/",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 33
+    },
+    {
+      "day": 30,
+      "area": "Redes básicas",
+      "topic": "Lab 05: conectividad",
+      "objective": "Practica la conexión entre dos redes virtuales.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_05-Implement_Intersite_Connectivity.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-vnet-peering/",
+      "requirement": "VPN Gateway costoso",
+      "status": "Pendiente",
+      "sourceRow": 34
+    },
+    {
+      "day": 31,
+      "area": "Redes avanzadas",
+      "topic": "Private Endpoints",
+      "objective": "Diseña acceso privado a Storage mediante Private Endpoint.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Endpoint con cargos",
+      "status": "Pendiente",
+      "sourceRow": 35
+    },
+    {
+      "day": 32,
+      "area": "Redes avanzadas",
+      "topic": "Azure DNS",
+      "objective": "Configura o simula registros DNS y verifica su resolución.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/host-domain-azure-dns/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_04-Implement_Virtual_Networking.html",
+      "requirement": "DNS puede cobrar",
+      "status": "Pendiente",
+      "sourceRow": 36
+    },
+    {
+      "day": 33,
+      "area": "Redes avanzadas",
+      "topic": "Load Balancer vs Gateway",
+      "objective": "Compara Load Balancer y Application Gateway para distintos casos.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-load-balancer/",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-application-gateway/",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 37
+    },
+    {
+      "day": 34,
+      "area": "Redes avanzadas",
+      "topic": "Lab 06: tráfico",
+      "objective": "Practica balanceo de tráfico y comprueba el estado de los destinos.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_06-Implement_Network_Traffic_Management.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-load-balancer/",
+      "requirement": "App Gateway costoso",
+      "status": "Pendiente",
+      "sourceRow": 38
+    },
+    {
+      "day": 35,
+      "area": "Redes avanzadas",
+      "topic": "Network Watcher",
+      "objective": "Diagnostica un problema de red con Network Watcher.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-network-watcher/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_11-Implement_Monitoring.html",
+      "requirement": "Algunas funciones cobran",
+      "status": "Pendiente",
+      "sourceRow": 39
+    },
+    {
+      "day": 36,
+      "area": "Monitoreo y backup",
+      "topic": "Azure Monitor y KQL",
+      "objective": "Consulta logs con KQL y define métricas y alertas.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/monitor-azure-vm-using-diagnostic-data/",
+      "supportUrl": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview/",
+      "requirement": "Ingesta puede cobrar",
+      "status": "Pendiente",
+      "sourceRow": 40
+    },
+    {
+      "day": 37,
+      "area": "Monitoreo y backup",
+      "topic": "Lab 11: monitoreo",
+      "objective": "Configura una alerta y comprueba cómo se dispara.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_11-Implement_Monitoring.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/configure-alerts-responses/",
+      "requirement": "Alertas pueden cobrar",
+      "status": "Pendiente",
+      "sourceRow": 41
+    },
+    {
+      "day": 38,
+      "area": "Monitoreo y backup",
+      "topic": "Azure Backup",
+      "objective": "Diseña una política de backup con recuperación y retención.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-backup/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_10-Implement_Data_Protection.html",
+      "requirement": "Gratis teoría",
+      "status": "Pendiente",
+      "sourceRow": 42
+    },
+    {
+      "day": 39,
+      "area": "Monitoreo y backup",
+      "topic": "Recuperación de VM",
+      "objective": "Explica cómo restaurar una VM desde un respaldo.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/training/modules/protect-virtual-machines-with-azure-backup/",
+      "supportUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_10-Implement_Data_Protection.html",
+      "requirement": "Backup real cobra",
+      "status": "Pendiente",
+      "sourceRow": 43
+    },
+    {
+      "day": 40,
+      "area": "Monitoreo y backup",
+      "topic": "Lab 10: Data Protection",
+      "objective": "Practica backup y restauración o documenta una simulación.",
+      "primaryUrl": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_10-Implement_Data_Protection.html",
+      "supportUrl": "https://learn.microsoft.com/en-us/training/modules/protect-virtual-machines-with-azure-backup/",
+      "requirement": "Puede ser costoso",
+      "status": "Pendiente",
+      "sourceRow": 44
+    },
+    {
+      "day": 41,
+      "area": "Preparación de examen",
+      "topic": "Practice Assessment",
+      "objective": "Haz otra evaluación oficial y registra tus errores.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 45
+    },
+    {
+      "day": 42,
+      "area": "Preparación de examen",
+      "topic": "Repaso adaptado",
+      "objective": "Repasa tus dos temas más débiles y vuelve a practicarlos.",
+      "primaryUrl": "https://www.youtube.com/watch?v=0Knf9nub4-k",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Gratis",
+      "status": "Pendiente",
+      "sourceRow": 46
+    },
+    {
+      "day": 43,
+      "area": "Preparación de examen",
+      "topic": "Tutorials Dojo Review",
+      "objective": "Resuelve preguntas por tema y entiende cada respuesta incorrecta.",
+      "primaryUrl": "https://portal.tutorialsdojo.com/courses/az-104-microsoft-azure-administrator-practice-exams/",
+      "supportUrl": "https://portal.tutorialsdojo.com/courses/free-az-104-microsoft-azure-administrator-practice-exams-sampler/",
+      "requirement": "Pago opcional",
+      "status": "Pendiente",
+      "sourceRow": 47
+    },
+    {
+      "day": 44,
+      "area": "Preparación de examen",
+      "topic": "Simulacro timed",
+      "objective": "Haz un simulacro cronometrado y analiza tu resultado.",
+      "primaryUrl": "https://portal.tutorialsdojo.com/courses/az-104-microsoft-azure-administrator-practice-exams/",
+      "supportUrl": "https://portal.tutorialsdojo.com/courses/free-az-104-microsoft-azure-administrator-practice-exams-sampler/",
+      "requirement": "Pago opcional",
+      "status": "Pendiente",
+      "sourceRow": 48
+    },
+    {
+      "day": 45,
+      "area": "Preparación de examen",
+      "topic": "Exam Sandbox",
+      "objective": "Prueba la interfaz del examen y decide si ya estás listo.",
+      "primaryUrl": "https://learn.microsoft.com/en-us/credentials/certifications/prepare-exam",
+      "supportUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "requirement": "Examen real de pago",
+      "status": "Pendiente",
+      "sourceRow": 49
+    }
+  ],
+  "resources": [
+    {
+      "type": "Oficial",
+      "name": "Guía AZ-104",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+      "usage": "Temario vigente",
+      "sourceRow": 2
+    },
+    {
+      "type": "Oficial",
+      "name": "Página certificación / Practice Assessment",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+      "usage": "Diagnóstico y simulacro",
+      "sourceRow": 3
+    },
+    {
+      "type": "Learning Paths",
+      "name": "Identidades y gobernanza",
+      "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-identities-governance/",
+      "usage": "Semanas 1–2",
+      "sourceRow": 4
+    },
+    {
+      "type": "Learning Paths",
+      "name": "Cómputo y aplicaciones",
+      "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-compute-resources/",
+      "usage": "Semanas 3–4",
+      "sourceRow": 5
+    },
+    {
+      "type": "Learning Paths",
+      "name": "Storage",
+      "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-storage/",
+      "usage": "Semana 5",
+      "sourceRow": 6
+    },
+    {
+      "type": "Learning Paths",
+      "name": "Redes virtuales",
+      "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks/",
+      "usage": "Semanas 6–7",
+      "sourceRow": 7
+    },
+    {
+      "type": "Learning Paths",
+      "name": "Monitor y backup",
+      "url": "https://learn.microsoft.com/en-us/training/paths/az-104-monitor-backup-resources/",
+      "usage": "Semana 8",
+      "sourceRow": 8
+    },
+    {
+      "type": "Laboratorios",
+      "name": "Índice laboratorios Microsoft",
+      "url": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/",
+      "usage": "Laboratorios oficiales",
+      "sourceRow": 9
+    },
+    {
+      "type": "Video",
+      "name": "John Savill AZ-104 Cram v2",
+      "url": "https://www.youtube.com/watch?v=0Knf9nub4-k",
+      "usage": "Repaso conceptual",
+      "sourceRow": 10
+    },
+    {
+      "type": "Simulacros",
+      "name": "Tutorials Dojo",
+      "url": "https://portal.tutorialsdojo.com/courses/az-104-microsoft-azure-administrator-practice-exams/",
+      "usage": "Opcional pago",
+      "sourceRow": 11
+    },
+    {
+      "type": "Simulacros",
+      "name": "Muestra Tutorials Dojo",
+      "url": "https://portal.tutorialsdojo.com/courses/free-az-104-microsoft-azure-administrator-practice-exams-sampler/",
+      "usage": "Opcional gratis",
+      "sourceRow": 12
+    },
+    {
+      "type": "Examen",
+      "name": "Microsoft Exam Sandbox",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/prepare-exam",
+      "usage": "Familiarización con examen",
+      "sourceRow": 13
+    }
+  ],
+  "errorEntries": []
+}
