@@ -10,7 +10,7 @@ export function toProgressMap(records: readonly ProgressRecord[]): ProgressMap {
 
 /** Learner's saved status, falling back to the status imported from the workbook. */
 export function statusOf(lesson: Lesson, progress: ProgressMap): LessonStatus {
-  return progress.get(lesson.id)?.status ?? lesson.sourceStatus
+  return progress.get(lesson.id)?.status ?? 'not-started'
 }
 
 export interface ModuleStats {
@@ -155,4 +155,23 @@ export function reinforcementAreas(course: Course, progress: ProgressMap, errors
     })
     .filter((x) => x.reviewLessons.length + x.openErrors > 0)
     .sort((a, b) => b.reviewLessons.length + b.openErrors - (a.reviewLessons.length + a.openErrors))
+}
+
+export interface DomainStats {
+  domainId: string
+  title: string
+  weight: string
+  total: number
+  completed: number
+  percent: number
+}
+
+/** Completion per official exam domain: a lesson counts toward every domain whose skills it covers. */
+export function domainStats(course: Course, progress: ProgressMap): DomainStats[] {
+  return course.meta.domains.map((d) => {
+    const skillIds = new Set(d.skills.map((s) => s.id))
+    const lessons = course.lessons.filter((l) => l.skills.some((s) => skillIds.has(s)))
+    const completed = lessons.filter((l) => statusOf(l, progress) === 'completed').length
+    return { domainId: d.id, title: d.title, weight: d.weight, total: lessons.length, completed, percent: lessons.length ? Math.round((completed / lessons.length) * 100) : 0 }
+  })
 }

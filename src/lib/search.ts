@@ -1,4 +1,4 @@
-import { getModule } from '@/data/course'
+import { getModule, getProject, skillTitle } from '@/data/course'
 import type { Lesson } from '@/data/types'
 
 const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
@@ -15,7 +15,8 @@ export function matchLesson(lesson: Lesson, query: string): boolean {
       getModule(lesson.moduleId)?.title ?? '',
       lesson.kind,
       `day ${lesson.day}`,
-      lesson.source.topic,
+      lesson.skills.map(skillTitle).join(' '),
+      lesson.projectId ? `project ${getProject(lesson.projectId)?.number ?? ''}` : '',
     ].join(' '),
   )
   return words.every((w) => hay.includes(w))

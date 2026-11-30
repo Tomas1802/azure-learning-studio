@@ -27,7 +27,7 @@ export function ResourcesPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 animate-in fade-in-0 duration-300">
-      <PageHeader eyebrow="Library" title="Resources" description={`All ${course.resources.length} links from your study plan, with their original URLs. Starred items come from the plan's Resources sheet.`} />
+      <PageHeader eyebrow="Library" title="Resources" description={`All ${course.resources.length} verified links used in the ${course.meta.code} course. Starred items are official certification resources (study guide, Practice Assessment, Exam Sandbox).`} />
       <div className="mb-4 relative max-w-md">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input value={q} onChange={(e) => set('q', e.target.value)} placeholder="Search resources…" className="bg-card pl-9" aria-label="Search resources" />
@@ -60,7 +60,7 @@ export function ResourcesPage() {
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
                       {meta.label}
-                      {r.fromResourcesSheet && <Star className="size-3 fill-warning text-warning" aria-label="From the Resources sheet" />}
+                      {r.featured && <Star className="size-3 fill-warning text-warning" aria-label="Official certification resource" />}
                     </p>
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-0.5 block font-medium leading-snug hover:text-primary after:absolute">
                       {r.title}

@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Circle, CircleDashed, ClipboardCheck, FlaskConical, RotateCcw, Timer } from 'lucide-react'
+import { BookOpen, CheckCircle2, Circle, CircleDashed, ClipboardCheck, FlaskConical, Hammer, RotateCcw, Timer } from 'lucide-react'
 import type { LessonKind, LessonStatus } from '@/data/types'
 import { cn } from '@/lib/utils'
 
@@ -38,6 +38,7 @@ export function StatusBadge({ status, className }: { status: LessonStatus; class
 export const KIND_META: Record<LessonKind, { label: string; icon: typeof BookOpen }> = {
   theory: { label: 'Theory', icon: BookOpen },
   lab: { label: 'Lab', icon: FlaskConical },
+  project: { label: 'Project', icon: Hammer },
   review: { label: 'Review', icon: RotateCcw },
   assessment: { label: 'Assessment', icon: ClipboardCheck },
 }

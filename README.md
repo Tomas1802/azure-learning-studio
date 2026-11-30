@@ -1,8 +1,8 @@
 # Azure Learning Studio
 
-A personal, local learning platform for the **Microsoft Azure Administrator Associate (AZ-104)** certification, built from the 45-day study plan in `AZ-104 _ Plan detallado de 45 días.xlsx`.
+A personal, local-first learning platform for **Microsoft Certified: Azure AI Apps and Agents Developer Associate**, exam **AI-103: Developing AI Apps and Agents on Azure**. **AI-500 (Multi-Agent AI Solutions Expert)** is the planned next step.
 
-It runs entirely in your browser. No account, no server, no API keys, no paid services.
+It runs entirely in your browser. No account, no server, no API keys, no paid services. The app never creates or touches Azure resources: the labs tell you what to create in your own subscription and how to delete it.
 
 **Live version:** https://tomas1802.github.io/azure-learning-studio/
 
@@ -18,91 +18,86 @@ npm install   # first time only
 npm run dev
 ```
 
-The app opens at **http://localhost:5173**. Leave the terminal window open while studying; press `Ctrl+C` to stop.
+The app opens at **http://localhost:5173**. Always use the same address, because browser storage is tied to it.
 
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the app |
 | `npm test` | Run the automated test suite |
+| `npm run check:links` | Verify every course link responds (HTTP 200) |
 | `npm run build` then `npm run preview` | Production build served locally |
-| `npm run import:workbook [file.xlsx]` | Re-import the course workbook |
 
-> Always open the app at the same address (`http://localhost:5173`). Browser storage is tied to the address, so a different port means an empty profile.
+## The AI-103 course
 
-## What's inside
+**45 sessions, 10 modules, about 9 weeks**, Monday to Friday at about 90 minutes a day, with no weekend sessions. It is built around the official skills measured (as of **April 16, 2026**) and the 31 modules and labs of the official course AI-103T00.
 
-- **Dashboard** – completion, current module, measured study time, streak, estimated remaining time, weekly study chart, *Continue learning* card, recently completed lessons, and areas that need reinforcement.
-- **Curriculum** – the nine modules and 45 lessons in their original order, with search (topic, Azure service, module, day) and filters by status and lesson type.
-- **Lesson player** – course outline, objective, study guide, main and supporting resources (opened in a new tab), cost/access warning, study checklist, knowledge check, autosaving notes, study timer, status control, *Mark as complete*, and previous/next navigation. The original Spanish row is shown at the bottom of the tools panel for reference.
-- **Progress** – module progress, cumulative completions, weekly study time, a 20-week activity calendar, current/longest streak, pending lessons, topics marked for review, and practice-assessment scores. Measured values and estimates are labelled separately.
-- **Notes & Mistakes** – every lesson note in one place, plus a mistake journal that mirrors the workbook's *Registro de errores* columns (topic, mistake, cause, correct explanation, reference, review date, priority, status, notes) and links back to lessons.
-- **Resources** – all 58 unique links from the workbook, searchable and filtered by category, each with the days that use it. Links are the exact original URLs.
-- **Settings & Backup** – name, theme (light/dark/system), backup download, restore, safety snapshots, course-data validation report, and reset.
+| Module | Days | Exam domains | Project |
+| --- | --- | --- | --- |
+| 1. Foundry Foundations and Solution Planning | 1–5 | Plan & manage | P1 |
+| 2. Generative AI App with Foundry | 6–10 | Generative AI, Plan & manage | P1: Azure AI Application |
+| 3. Responsible AI, Evaluation and Observability | 11–15 | Plan & manage, Generative AI | P1 hardening |
+| 4. Enterprise RAG with Azure AI Search | 16–20 | Information extraction, Generative AI | P2: Enterprise RAG |
+| 5. Agents with Tools | 21–25 | Generative AI, Plan & manage | P3: Agent with tools |
+| 6. Workflows and Multi-Agent Orchestration | 26–29 | Generative AI | P3 |
+| 7. Computer Vision Solutions | 30–34 | Computer vision | P4: Multimodal & document intelligence |
+| 8. Text Analysis, Translation and Speech | 35–39 | Text analysis | P4 |
+| 9. Document and Content Extraction | 40–42 | Information extraction | P4 |
+| 10. Production Readiness and Exam Prep | 43–45 | Plan & manage, Generative AI | P5: Production-ready |
 
-Press **Ctrl+K** anywhere to search lessons.
+Exam weights: Plan and manage 25–30%, Generative AI and agents 30–35%, and Computer vision, Text analysis, and Information extraction 10–15% each.
 
-### How progress works
+Every lesson has:
 
-- Lessons are **Not Started**, **In Progress**, **Completed**, or **Needs Review**.
-- A lesson is completed **only** when you press *Mark as complete* (or pick the status). Opening resources never completes anything. Starting the timer or ticking a checklist item moves a lesson to *In Progress*.
-- Every lesson is estimated at **90 minutes**. Real study time comes only from timer sessions (one minute or longer).
-- **Streaks** count consecutive study days (a timer session or a completion). Because the plan runs Monday–Friday, missed weekends never break a streak, but weekend study still counts. A day without study yet today doesn't break it either.
-- The timer survives page refreshes and browser restarts, so you can keep a session running.
+- an objective and the essential theory,
+- verified links: the Microsoft Learn module, the official MicrosoftLearning lab, and docs,
+- a hands-on task (as a checklist) with an expected outcome,
+- lab requirements: Azure resources, permissions, potential charges, a free or local alternative, and clean-up steps,
+- a knowledge check (original practice questions, not official exam questions),
+- the exam skills it covers, plus `.NET` notes where they help.
 
-### About the knowledge checks
+Day 1 is the official **Practice Assessment**, which tests knowledge. Day 45 is the **Exam Sandbox**, which only demonstrates the exam interface. Labs use Python, like the exam. All data is synthetic (a fictional retailer, "Trailhead Gear").
 
-The quick knowledge checks are original practice questions written for this plan, based on Microsoft documentation. They are **not** official Microsoft exam questions. Days 1 and 41–45 (assessments and personal review) have no knowledge check, by design.
+The AI-500 roadmap appears on the Dashboard and Progress pages as a future milestone. It is never counted in AI-103 completion.
 
-## Storage and backups
+## Before running any lab
 
-All personal data is stored in your browser's **IndexedDB** (database `azure-learning-studio`, via Dexie): lesson statuses and completion times, checklist ticks, notes, study sessions, knowledge-check results, practice scores, mistakes, and preferences.
+- Use a personal or free Azure subscription, never company infrastructure.
+- Read the lesson's **Lab requirements and cost** section first. Lessons marked *High cost* (fine-tuning, video generation) say how to complete them as a reading exercise instead.
+- Set a budget on Day 4, and delete lab resource groups when the lesson says so. Day 43 includes a final clean-up.
 
-Browser data can be lost if you clear site data, use a private window, or switch browsers or profiles. To protect it:
+## Storage, backups and the AZ-104 archive
 
-1. Go to **Settings & Backup → Download backup (JSON)** regularly and keep the file somewhere safe (e.g. OneDrive).
-2. To restore, choose **Restore from backup**. The file is validated first and you'll see a summary before anything changes.
-3. Before every restore or reset, the app automatically saves a **safety snapshot** (the last 5 are kept) that you can restore from the same page.
+All personal data lives in your browser's IndexedDB (database `azure-learning-studio`): lesson statuses, checklists, notes, study sessions, quiz results, practice scores, mistakes, preferences, and archived courses.
 
-Backups are versioned (`version: 1`). Database changes use Dexie schema versions with upgrade steps, so updating the app does not erase progress.
-
-## Course data and re-importing
-
-```
-source/az104-plan.xlsx               copy of the original workbook
-scripts/parse-workbook.ts            workbook parser + validation
-scripts/import-workbook.ts           writes src/data/source/workbook.json
-src/data/source/workbook.json        verbatim (Spanish) extracted rows: the course ships with this
-src/data/content/                    English translations, study guides, checklists, knowledge checks (keyed by day)
-src/data/build-course.ts             merges both, validates, builds modules and the resource library
-```
-
-- Lesson IDs are stable (`day-01` … `day-45`). Progress is stored by ID, never inside course content, so **re-importing or editing course content never overwrites personal progress**.
-- Statuses in the workbook (`Pendiente`, `En curso`, `Completado`, `Reforzar`) are used as the initial status until you set your own.
-- After editing the spreadsheet, export it as `.xlsx` and run `npm run import:workbook path\to\file.xlsx`. The import aborts and lists problems if a sheet, header, day, field or URL is missing or malformed. If you add a new day, add its English content in `src/data/content/` as well (the build reports any day without one).
-- *Settings → Course data* shows the validation result inside the app.
+- **Backup:** *Settings → Download backup (JSON)*. Keep the file somewhere safe.
+- **Restore:** validated first, with a summary before anything changes. A safety snapshot is taken automatically before every restore or reset.
+- **AZ-104 data is preserved, not deleted.** On first launch after the upgrade, a database migration (schema v2) moves AZ-104 progress, notes, sessions, scores, and mistakes into an archive, in one transaction. Open *Settings → Archived courses* to read the notes or download them. Restoring an old AZ-104 backup file adds it to the archive and leaves AI-103 progress untouched. *Reset all progress* never erases archives.
+- AI-103 lesson IDs (`ai103-01` … `ai103-45`) can't collide with AZ-104's (`day-01` …), and progress is stored by ID, separate from course content. So course updates never overwrite progress.
 
 ## Project structure
 
 ```
-src/
-  pages/            Dashboard, Curriculum, Lesson, Progress, Journal, Resources, Settings
-  components/       shared UI, lesson parts (timer, notes, checklist, quiz, resources), layout
-  components/ui/    shadcn/ui components (Base UI variant)
-  db/               Dexie schema, repository functions, backup/restore
-  lib/              progress, streak and chart calculations (pure functions), dates, search
-  hooks/            live data, theme, timer
+src/data/ai-103/     course definition: exam metadata, projects, AI-500 milestone, lessons (by day range), link helpers
+src/data/build-course.ts   validation (exam-skill coverage, URLs, knowledge checks) + derived course
+src/db/              Dexie schema & migrations, repository functions, backup/restore, AZ-104 archive helpers
+src/lib/             progress, domain coverage, streaks, chart data (pure functions), dates, search
+src/pages/, src/components/   UI (unchanged design system, adapted to AI-103)
+scripts/check-links.ts      live link verification
+archive/az-104/      the previous AZ-104 curriculum and workbook importer (not compiled)
 ```
+
+To restore the full AZ-104 version of the app: `git checkout az104-final`.
 
 Stack: React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, Lucide, React Router, Recharts, Dexie, Zod. Tests: Vitest + fake-indexeddb.
 
 ## Tests
 
-`npm test` covers the workbook import (against the real `.xlsx`), course building and validation, progress and streak calculations, lesson completion, persistence across database reopen, notes, sessions, scores, mistakes, and backup/restore.
+`npm test` covers course validation (45 lessons, every AI-103 skill group covered, official domain weights, link hosts, knowledge-check integrity), progress, domain coverage and streak calculations, lesson completion and persistence, notes, sessions, scores, mistakes, backup/restore, the AZ-104 legacy backup import, and the v1 → v2 database migration.
+
+## Updating the course
+
+Edit the files in `src/data/ai-103/`. Keep the `day` numbers contiguous, and only use URLs you have verified. Then run `npm test` and `npm run check:links`. Before your exam, re-check the [official study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) for changes to the skills measured.
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: install, run tests, build with `BASE_PATH=/<repo>/`, and publish `dist/` to GitHub Pages. A failing test blocks the deploy.
-
-## Google Sheets sync (not included)
-
-Sync is intentionally not implemented. A future integration can read and write through the repository functions in `src/db/repo.ts` and the backup format in `src/db/backup.ts`. It should use a user-authorized OAuth flow run locally, never embedded credentials or a public write endpoint.
+Every push to `main` runs `.github/workflows/deploy.yml`: install, test, build with `BASE_PATH=/<repo>/`, and publish to GitHub Pages. A failing test blocks the deploy.

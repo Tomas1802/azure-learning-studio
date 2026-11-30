@@ -1,7 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { CheckCircle2, Database, Download, History, Monitor, Moon, RotateCcw, Sun, TriangleAlert, Upload } from 'lucide-react'
+import { Archive, CheckCircle2, Database, Download, History, Monitor, Moon, RotateCcw, Sun, TriangleAlert, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { ArchivedCourses } from '@/components/archived-courses'
 import { PageHeader, Panel } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -35,7 +36,7 @@ async function downloadBackup() {
 
 function summarize(b: Backup) {
   const d = b.data
-  return `${d.progress.length} lesson records, ${d.notes.length} notes, ${d.sessions.length} study sessions, ${d.errors.length} mistakes, ${d.scores.length} practice scores`
+  return `${d.progress.length} lesson records, ${d.notes.length} notes, ${d.sessions.length} study sessions, ${d.errors.length} mistakes, ${d.scores.length} practice scores, ${d.archives.length} archived courses`
 }
 
 export function SettingsPage() {
@@ -69,7 +70,7 @@ export function SettingsPage() {
     try {
       await restoreBackup(pending)
       setPending(null)
-      toast.success('Progress restored', { description: 'A snapshot of your previous data was saved below.' })
+      toast.success(pending.legacy ? 'Added to Archived courses' : 'Progress restored', { description: 'A snapshot of your previous data was saved below.' })
     } catch (e) {
       toast.error('Restore failed — your data was not changed', { description: e instanceof Error ? e.message : String(e) })
     }
@@ -129,7 +130,17 @@ export function SettingsPage() {
         <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" id="restore-file" onChange={(e) => void onFile(e.target.files?.[0])} />
         <Button variant="outline" onClick={() => fileRef.current?.click()}><Upload data-icon="inline-start" /> Choose backup file…</Button>
         {importError && <p className="mt-3 flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert"><TriangleAlert className="mt-0.5 size-4 shrink-0" />{importError}</p>}
-        {pending && (
+        {pending && pending.legacy && (
+          <div className="mt-4 rounded-xl border bg-accent/40 p-4 text-sm">
+            <p className="font-medium">AZ-104 backup from {new Date(pending.exportedAt).toLocaleString()}</p>
+            <p className="mt-1 text-muted-foreground">This backup was made before the switch to AI-103. It will be added to Archived courses. Your current AI-103 progress isn't changed.</p>
+            <div className="mt-3 flex gap-2">
+              <Button onClick={() => void confirmRestore()}>Add to archive</Button>
+              <Button variant="ghost" onClick={() => setPending(null)}>Cancel</Button>
+            </div>
+          </div>
+        )}
+        {pending && !pending.legacy && (
           <div className="mt-4 rounded-xl border border-warning/40 bg-warning/8 p-4 text-sm">
             <p className="font-medium">Backup from {new Date(pending.exportedAt).toLocaleString()}</p>
             <p className="mt-1 text-muted-foreground">{summarize(pending)}.</p>
@@ -160,15 +171,19 @@ export function SettingsPage() {
         )}
       </Panel>
 
+      <Panel title={<span className="flex items-center gap-2"><Archive className="size-4" /> Archived courses</span>} description="Personal data from previous courses, preserved and kept out of current progress.">
+        <ArchivedCourses />
+      </Panel>
+
       <Panel title={<span className="flex items-center gap-2"><Database className="size-4" /> Course data</span>}>
         <p className="text-sm text-muted-foreground">
-          Imported from <span className="font-mono text-xs">AZ-104 _ Plan detallado de 45 días.xlsx</span>: {course.lessons.length} lessons, {course.modules.length} modules, {course.resources.length} resources.
-          Updating course content never touches your progress.
+          {course.meta.code}: {course.meta.examTitle}. {course.lessons.length} lessons, {course.modules.length} modules, {course.resources.length} resources, aligned to skills measured as of{' '}
+          {new Date(course.meta.skillsAsOf + 'T00:00').toLocaleDateString(undefined, { dateStyle: 'long' })}. Updating course content never touches your progress.
         </p>
         {courseIssues.length === 0 ? (
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-success"><CheckCircle2 className="size-4" /> All lessons validated with no missing or malformed fields.</p>
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-success"><CheckCircle2 className="size-4" /> All lessons validated: every exam skill covered, every link well-formed.</p>
         ) : (
-          <ul className="mt-2 space-y-1 text-sm text-destructive">{courseIssues.map((i, k) => <li key={k}>[{i.level}] {i.sheet}{i.row ? ` row ${i.row}` : ''}: {i.message}</li>)}</ul>
+          <ul className="mt-2 space-y-1 text-sm text-destructive">{courseIssues.map((i, k) => <li key={k}>[{i.level}] {i.where}: {i.message}</li>)}</ul>
         )}
       </Panel>
 
@@ -177,7 +192,7 @@ export function SettingsPage() {
           <Button variant="destructive" onClick={() => setConfirmReset(true)}>Reset all progress…</Button>
         ) : (
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span>This erases all progress, notes, sessions, scores, and mistakes (a snapshot is kept).</span>
+            <span>This erases current-course progress, notes, sessions, scores, and mistakes. Archived courses are kept, and a snapshot is saved first.</span>
             <Button variant="destructive" onClick={() => resetAllData().then(() => { setConfirmReset(false); toast.success('All progress reset') })}>Yes, reset everything</Button>
             <Button variant="ghost" onClick={() => setConfirmReset(false)}>Cancel</Button>
           </div>

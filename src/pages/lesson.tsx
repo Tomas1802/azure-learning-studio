@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, BookMarked, CheckCircle2, ListChecks, NotebookPen, PanelLeft, ShieldCheck, Sparkles, Target, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BadgeCheck, BookMarked, CheckCircle2, Code2, Flag, GraduationCap, Hammer, Lightbulb, NotebookPen, PanelLeft, ShieldCheck, Sparkles, Target, TriangleAlert } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -10,11 +10,12 @@ import { KnowledgeCheck } from '@/components/lesson/knowledge-check'
 import { NotesEditor } from '@/components/lesson/notes-editor'
 import { ResourceCard } from '@/components/lesson/resource-card'
 import { TimerPanel } from '@/components/lesson/timer-panel'
+import { LabRequirementsPanel } from '@/components/lesson/lab-requirements'
 import { NativeSelect } from '@/components/native-select'
 import { Duration, KindBadge, STATUS_META, STATUS_ORDER, StatusBadge } from '@/components/status'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
-import { adjacentLessons, course, getLesson, getModule } from '@/data/course'
+import { adjacentLessons, course, domainOfSkill, getLesson, getModule, getProject, skillTitle } from '@/data/course'
 import type { Lesson, LessonStatus } from '@/data/types'
 import { setLessonStatus } from '@/db/repo'
 import { useStudioData } from '@/hooks/use-studio'
@@ -94,6 +95,7 @@ export function LessonPage() {
   if (!lesson) return <NotFoundPage message={`There is no lesson with the ID "${lessonId}".`} />
 
   const mod = getModule(lesson.moduleId)!
+  const project = getProject(lesson.projectId)
   const record = data.progressMap.get(lesson.id)
   const status = statusOf(lesson, data.progressMap)
   const { prev, next } = adjacentLessons(lesson.id)
@@ -162,28 +164,45 @@ export function LessonPage() {
               <p className="rounded-2xl border-l-2 border-primary bg-accent/40 px-5 py-4 text-[15px] leading-relaxed">{lesson.guide}</p>
             </Section>
 
+            <Section icon={Lightbulb} title="Essential theory" id="theory">
+              <ul className="space-y-2.5">
+                {lesson.theory.map((t, i) => (
+                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
+                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              {lesson.dotnet && (
+                <p className="mt-4 flex items-start gap-2 rounded-xl border bg-card px-4 py-3 text-sm">
+                  <Code2 className="mt-0.5 size-4 shrink-0 text-indigo" />
+                  <span><span className="font-medium">.NET note: </span>{lesson.dotnet}</span>
+                </p>
+              )}
+            </Section>
+
             <Section icon={BookMarked} title="Learning resources" id="resources">
               <div className="grid gap-3">
-                <ResourceCard link={lesson.primary} role="Main resource" emphasis />
-                {lesson.support && <ResourceCard link={lesson.support} role={lesson.support.category === 'official-labs' ? 'Lab' : 'Supporting resource'} />}
+                {lesson.resources.map((r, i) => (
+                  <ResourceCard key={r.url} link={r} role={i === 0 ? 'Start here' : undefined} emphasis={i === 0} />
+                ))}
               </div>
               <p className="mt-2 text-[11px] text-muted-foreground">Resources open on their original sites in a new tab. Microsoft Learn and the lab guides can't be embedded here.</p>
             </Section>
 
-            <Section icon={lesson.costWarning ? TriangleAlert : ShieldCheck} title="Cost and access" id="cost">
-              <div className={cn('flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm', lesson.costWarning ? 'border-warning/40 bg-warning/8' : 'bg-card')}>
-                {lesson.costWarning ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" /> : <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" />}
-                <div>
-                  <p className="font-medium">{lesson.requirement}</p>
-                  {lesson.costWarning && <p className="mt-0.5 text-xs text-muted-foreground">Before creating Azure resources, check permissions, cost, and clean-up. Delete the resource group when you finish.</p>}
+            <Section icon={Hammer} title="Hands-on task" id="task">
+              <Panel>
+                <p className="mb-4 text-sm font-medium">{lesson.task.summary}</p>
+                <StudyChecklist lessonId={lesson.id} items={lesson.checklist} done={record?.checklist ?? []} />
+                <div className="mt-4 flex items-start gap-2 rounded-xl bg-success/8 px-4 py-3 text-sm">
+                  <Flag className="mt-0.5 size-4 shrink-0 text-success" />
+                  <span><span className="font-medium">Expected outcome: </span>{lesson.task.outcome}</span>
                 </div>
-              </div>
+              </Panel>
             </Section>
 
-            <Section icon={ListChecks} title="Study checklist" id="checklist">
-              <Panel>
-                <StudyChecklist lessonId={lesson.id} items={lesson.checklist} done={record?.checklist ?? []} />
-              </Panel>
+            <Section icon={lesson.costWarning ? TriangleAlert : ShieldCheck} title="Lab requirements and cost" id="lab">
+              <LabRequirementsPanel lab={lesson.lab} />
             </Section>
 
             {lesson.knowledgeChecks.length > 0 && (
@@ -225,14 +244,20 @@ export function LessonPage() {
                 {lessonErrors > 0 && <Link to={`/journal?tab=mistakes&lesson=${lesson.id}`} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>View</Link>}
               </div>
             </Panel>
-            <details className="rounded-2xl border bg-card px-5 py-3 text-xs text-muted-foreground">
-              <summary className="cursor-pointer font-medium text-foreground">Original plan entry (Spanish)</summary>
-              <dl className="mt-2 space-y-1">
-                <div><dt className="inline font-medium">Tema: </dt><dd className="inline">{lesson.source.topic}</dd></div>
-                <div><dt className="inline font-medium">Objetivo: </dt><dd className="inline">{lesson.source.objective}</dd></div>
-                <div><dt className="inline font-medium">Requisito: </dt><dd className="inline">{lesson.source.requirement}</dd></div>
-              </dl>
-            </details>
+            <Panel title={<span className="flex items-center gap-2"><GraduationCap className="size-4" /> Exam skills covered</span>} description={`${course.meta.code} skills measured`}>
+              <ul className="space-y-2">
+                {lesson.skills.map((s) => {
+                  const domain = domainOfSkill(s)
+                  return (
+                    <li key={s} className="text-xs">
+                      <span className="block text-[10px] font-medium tracking-wide text-primary uppercase">{domain?.title} · {domain?.weight}</span>
+                      <span>{skillTitle(s)}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+              {project && <p className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-xs"><span className="font-medium">Project {project.number}:</span> {project.title}</p>}
+            </Panel>
           </aside>
         </div>
       </div>

@@ -7,10 +7,12 @@ import { ChartTooltip } from '@/components/chart-tooltip'
 import { EmptyState, PageHeader, Panel, Stat } from '@/components/common'
 import { PracticeScores } from '@/components/practice-scores'
 import { StatusIcon } from '@/components/status'
+import { RoadmapCard } from '@/components/roadmap-card'
+import { Bar as ProgressBar } from '@/components/common'
 import { course, getModule } from '@/data/course'
 import { useStudioData } from '@/hooks/use-studio'
 import { formatDuration, localDate, parseLocalDate } from '@/lib/dates'
-import { activityDates, completionTimeline, courseSummary, moduleStats, reinforcementAreas, statusOf, streaks, weeklyStudy } from '@/lib/progress'
+import { activityDates, completionTimeline, courseSummary, domainStats, moduleStats, reinforcementAreas, statusOf, streaks, weeklyStudy } from '@/lib/progress'
 
 function Legend() {
   return (
@@ -30,6 +32,7 @@ export function ProgressPage() {
   const weekly = useMemo(() => weeklyStudy(data.sessions, 12), [data.sessions])
   const timeline = useMemo(() => completionTimeline(data.progress), [data.progress])
   const completionDays = useMemo(() => new Set(data.progress.filter((p) => p.completedAt).map((p) => localDate(new Date(p.completedAt!)))), [data.progress])
+  const domains = domainStats(course, data.progressMap)
   const pending = course.lessons.filter((l) => statusOf(l, data.progressMap) !== 'completed')
   const review = reinforcementAreas(course, data.progressMap, data.errors)
   const avgSession = data.sessions.length ? summary.studiedSec / data.sessions.length : 0
@@ -135,11 +138,25 @@ export function ProgressPage() {
         </Panel>
       </div>
 
+      <Panel title="Progress by exam domain" className="mt-4" description={`Official ${course.meta.code} skills measured (as of ${course.meta.skillsAsOf}); a lesson counts toward each domain it covers`}>
+        <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+          {domains.map((d) => (
+            <li key={d.domainId}>
+              <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
+                <span>{d.title} <span className="text-xs text-muted-foreground">· {d.weight} of the exam</span></span>
+                <span className="tabular text-xs text-muted-foreground">{d.completed}/{d.total} · {d.percent}%</span>
+              </div>
+              <ProgressBar value={d.percent} tone={d.percent === 100 ? 'success' : 'primary'} />
+            </li>
+          ))}
+        </ul>
+      </Panel>
+
       <Panel title={`Pending lessons (${pending.length})`} className="mt-4" description="Everything not yet completed, in plan order">
         {pending.length === 0 ? (
           <EmptyState icon={ListTodo} title="No pending lessons">You have completed the entire plan.</EmptyState>
         ) : (
-          <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
             {pending.map((l) => (
               <li key={l.id}>
                 <Link to={`/lesson/${l.id}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm hover:bg-muted/60">
@@ -152,6 +169,7 @@ export function ProgressPage() {
           </ul>
         )}
       </Panel>
+      <RoadmapCard percent={summary.percent} className="mt-4" />
     </div>
   )
 }

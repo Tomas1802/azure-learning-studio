@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarCheck, Clock, Flame, Hourglass, Layers, PartyPopper, RotateCcw, Sparkles, Trophy } from 'lucide-react'
+import { ArrowRight, CalendarCheck, ClipboardCheck, Clock, Flame, Hourglass, Layers, PartyPopper, RotateCcw, Sparkles, Trophy } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Bar as RBar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -11,9 +11,10 @@ import { course, getModule } from '@/data/course'
 import { setPref } from '@/db/repo'
 import { usePref, useStudioData } from '@/hooks/use-studio'
 import { formatDuration, parseLocalDate, relativeDay } from '@/lib/dates'
-import { activityDates, courseSummary, moduleStats, recentlyCompleted, reinforcementAreas, statusOf, streaks, weeklyStudy } from '@/lib/progress'
+import { activityDates, courseSummary, domainStats, moduleStats, recentlyCompleted, reinforcementAreas, statusOf, streaks, weeklyStudy } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 import { ChartTooltip } from '@/components/chart-tooltip'
+import { RoadmapCard } from '@/components/roadmap-card'
 
 function greeting(): string {
   const h = new Date().getHours()
@@ -45,6 +46,7 @@ export function DashboardPage() {
   const weekly = useMemo(() => weeklyStudy(data.sessions, 8), [data.sessions])
   const recent = recentlyCompleted(course, data.progress)
   const reinforce = reinforcementAreas(course, data.progressMap, data.errors)
+  const domains = domainStats(course, data.progressMap)
   const next = summary.nextLesson
   const nextModule = next ? getModule(next.moduleId) : undefined
   const nextStatus = next ? statusOf(next, data.progressMap) : undefined
@@ -70,7 +72,7 @@ export function DashboardPage() {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {summary.completed === 0
-              ? 'Your AZ-104 journey starts with a single lesson.'
+              ? `Your ${course.meta.code} journey starts with a single lesson.`
               : summary.completed === summary.total
                 ? 'You have completed every lesson in the plan.'
                 : `${summary.completed} ${summary.completed === 1 ? 'lesson' : 'lessons'} down, ${summary.remaining} to go. Keep the rhythm.`}
@@ -108,7 +110,7 @@ export function DashboardPage() {
           <section className="rounded-3xl border bg-gradient-to-br from-success/10 to-card p-8">
             <PartyPopper className="size-8 text-success" />
             <h2 className="mt-3 text-2xl font-semibold">Plan complete</h2>
-            <p className="mt-2 text-sm text-muted-foreground">All 45 lessons are done. Review your mistakes and practice scores before booking the exam.</p>
+            <p className="mt-2 text-sm text-muted-foreground">All {summary.total} lessons are done. Review your mistakes and practice scores before booking the exam.</p>
             <Link to="/progress" className={buttonVariants({ className: 'mt-5' })}>See your analytics</Link>
           </section>
         )}
@@ -127,7 +129,7 @@ export function DashboardPage() {
 
       <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5">
         <Stat icon={CalendarCheck} label="Completed" value={`${summary.completed}/${summary.total}`} hint={`${summary.remaining} remaining`} />
-        <Stat icon={Layers} label="Current module" value={nextModule ? `${nextModule.number}/9` : '—'} hint={nextModule?.title ?? 'Finished'} />
+        <Stat icon={Layers} label="Current module" value={nextModule ? `${nextModule.number}/${course.modules.length}` : '—'} hint={nextModule?.title ?? 'Finished'} />
         <Stat icon={Clock} label="Study time" value={formatDuration(summary.studiedSec)} hint="Measured with the timer" />
         <Stat icon={Flame} label="Streak" value={`${streak.current} ${streak.current === 1 ? 'day' : 'days'}`} hint={`Longest: ${streak.longest} · weekends never break it`} />
         <Stat icon={Hourglass} label="Remaining" value={formatDuration(summary.remainingEstimateMin * 60)} hint="90 min per lesson" estimate />
@@ -220,6 +222,45 @@ export function DashboardPage() {
           )}
         </Panel>
       </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <Panel
+          title="Practice assessment results"
+          description="Scores you record after Microsoft Practice Assessments and other practice tests"
+          action={<Link to="/progress" className="text-xs text-primary hover:underline">Record a score</Link>}
+        >
+          {data.scores.length === 0 ? (
+            <EmptyState icon={ClipboardCheck} title="No practice scores yet" action={<a href={course.meta.links.practiceAssessment} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">Open the free Practice Assessment</a>}>
+              Day 1 starts with the official {course.meta.code} Practice Assessment as your baseline.
+            </EmptyState>
+          ) : (
+            <ul className="divide-y">
+              {[...data.scores].reverse().slice(0, 5).map((s) => (
+                <li key={s.id} className="flex items-center gap-3 py-2 text-sm">
+                  <span className={cn('tabular w-12 font-semibold', s.scorePercent >= 70 && 'text-success')}>{s.scorePercent}%</span>
+                  <span className="min-w-0 flex-1 truncate">{s.name}</span>
+                  <span className="text-xs text-muted-foreground">{parseLocalDate(s.takenAt.slice(0, 10)).toLocaleDateString()}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+        <Panel title="Exam domain coverage" description={`Lessons completed per official ${course.meta.code} domain`}>
+          <ul className="space-y-2.5">
+            {domains.map((d) => (
+              <li key={d.domainId}>
+                <div className="mb-1 flex items-baseline justify-between gap-2 text-xs">
+                  <span className="truncate">{d.title} <span className="text-muted-foreground">· {d.weight}</span></span>
+                  <span className="tabular shrink-0 text-muted-foreground">{d.completed}/{d.total}</span>
+                </div>
+                <Bar value={d.percent} tone={d.percent === 100 ? 'success' : 'primary'} />
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+
+      <RoadmapCard percent={summary.percent} className="mt-4" />
     </div>
   )
 }

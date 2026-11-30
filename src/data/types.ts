@@ -1,5 +1,5 @@
 export type LessonStatus = 'not-started' | 'in-progress' | 'completed' | 'needs-review'
-export type LessonKind = 'theory' | 'lab' | 'review' | 'assessment'
+export type LessonKind = 'theory' | 'lab' | 'project' | 'review' | 'assessment'
 export type ResourceCategory =
   | 'microsoft-learn'
   | 'official-labs'
@@ -21,27 +21,53 @@ export interface KnowledgeCheck {
   explanation: string
 }
 
-export interface Lesson {
-  /** Stable ID derived from the workbook day number, e.g. "day-07". */
-  id: string
+export type ChargeLevel = 'none' | 'low' | 'moderate' | 'high'
+
+/** What a hands-on lab needs, what it may cost, and how to undo it. */
+export interface LabRequirements {
+  azureResources: string[]
+  permissions: string
+  charges: ChargeLevel
+  chargeNote: string
+  freeAlternative: string
+  cleanup: string
+}
+
+export interface HandsOnTask {
+  summary: string
+  steps: string[]
+  outcome: string
+}
+
+/** Authoring shape for one study session. Course-wide fields (ids, checklist, library) are derived by buildCourse. */
+export interface LessonDefinition {
   day: number
   moduleId: string
   title: string
   objective: string
-  requirement: string
-  /** True when the requirement may incur Azure charges or needs elevated access. */
-  costWarning: boolean
   kind: LessonKind
   services: string[]
+  skills: string[]
+  projectId?: string
+  guide: string
+  theory: string[]
+  resources: ResourceLink[]
+  task: HandsOnTask
+  lab: LabRequirements | null
+  dotnet?: string
+  checks?: KnowledgeCheck[]
+}
+
+export interface Lesson extends Omit<LessonDefinition, 'checks' | 'projectId'> {
+  /** Stable ID derived from the course code and day, e.g. "ai103-07". Progress is stored against it. */
+  id: string
+  projectId: string | null
   estimatedMinutes: number
   primary: ResourceLink
-  support: ResourceLink | null
-  guide: string
   checklist: string[]
   knowledgeChecks: KnowledgeCheck[]
-  /** Status recorded in the source workbook; used until the learner sets their own. */
-  sourceStatus: LessonStatus
-  source: { topic: string; objective: string; area: string; requirement: string; row: number }
+  costWarning: boolean
+  requirement: string
 }
 
 export interface CourseModule {
@@ -49,19 +75,87 @@ export interface CourseModule {
   number: number
   title: string
   description: string
+  domains: string[]
   lessonIds: string[]
+}
+
+export interface ModuleDefinition {
+  id: string
+  title: string
+  description: string
+  domains: string[]
+}
+
+export interface SkillGroup {
+  id: string
+  title: string
+}
+
+export interface ExamDomain {
+  id: string
+  title: string
+  weight: string
+  skills: SkillGroup[]
+}
+
+export interface Project {
+  id: string
+  number: number
+  title: string
+  summary: string
+}
+
+export interface CertificationMeta {
+  code: string
+  examTitle: string
+  certification: string
+  tagline: string
+  description: string
+  skillsAsOf: string
+  passingScore: number
+  durationMinutes: number
+  links: {
+    certification: string
+    studyGuide: string
+    practiceAssessment: string
+    sandbox: string
+    course: string
+    examPrepVideo: string
+  }
+  domains: ExamDomain[]
+}
+
+export interface Milestone {
+  code: string
+  certification: string
+  examTitle: string
+  level: string
+  url: string
+  studyGuideUrl: string
+  prerequisite: string
+  domains: { title: string; weight: string }[]
+  summary: string
+  bridgeTopics: string[]
 }
 
 export interface LibraryResource extends ResourceLink {
   id: string
   description: string
   usedByDays: number[]
-  fromResourcesSheet: boolean
+  featured: boolean
 }
 
 export interface Course {
-  title: string
+  meta: CertificationMeta
   modules: CourseModule[]
   lessons: Lesson[]
   resources: LibraryResource[]
+  projects: Project[]
+  next: Milestone
+}
+
+export interface CourseIssue {
+  level: 'error' | 'warning'
+  where: string
+  message: string
 }

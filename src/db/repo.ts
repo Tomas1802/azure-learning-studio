@@ -12,7 +12,7 @@ function assertLesson(lessonId: string): void {
 async function currentProgress(lessonId: string): Promise<ProgressRecord> {
   const existing = await db.progress.get(lessonId)
   if (existing) return existing
-  return { lessonId, status: getLesson(lessonId)?.sourceStatus ?? 'not-started', checklist: [], updatedAt: now() }
+  return { lessonId, status: 'not-started', checklist: [], updatedAt: now() }
 }
 
 /** Sets a lesson status. Completion is only ever recorded through this explicit call. */

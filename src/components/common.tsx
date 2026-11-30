@@ -60,7 +60,7 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?:
 
 export function Panel({ title, description, action, children, className }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn('rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.03)]', className)}>
+    <section className={cn('min-w-0 rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.03)]', className)}>
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>

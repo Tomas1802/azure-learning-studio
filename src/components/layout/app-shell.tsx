@@ -29,7 +29,7 @@ function Brand() {
       </span>
       <span className="leading-tight">
         <span className="block text-sm font-semibold">Azure Learning Studio</span>
-        <span className="block text-[11px] text-muted-foreground">AZ-104 · Administrator</span>
+        <span className="block text-[11px] text-muted-foreground">{course.meta.code} · {course.meta.tagline}</span>
       </span>
     </Link>
   )

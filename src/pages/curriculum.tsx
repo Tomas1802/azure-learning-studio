@@ -55,9 +55,9 @@ export function CurriculumPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 animate-in fade-in-0 duration-300">
       <PageHeader
-        eyebrow="AZ-104 · 45 days · 9 modules"
+        eyebrow={`${course.meta.code} · ${course.lessons.length} sessions · ${course.modules.length} modules`}
         title="Course curriculum"
-        description="The original study plan, in order. Open any lesson at any time — your progress is saved per lesson."
+        description={`${course.meta.examTitle}. Five projects, mapped to the official exam domains. Monday to Friday, about 90 minutes a day. Open any lesson at any time; progress is saved per lesson.`}
         actions={
           <div className="w-full sm:w-48 sm:text-right">
             <p className="tabular text-sm font-medium">{summary.completed}/{summary.total} complete</p>
@@ -80,13 +80,14 @@ export function CurriculumPage() {
           <option value="theory">Theory</option>
           <option value="lab">Lab</option>
           <option value="review">Review</option>
+          <option value="project">Project</option>
           <option value="assessment">Assessment</option>
         </NativeSelect>
       </div>
 
       {filtering && visible.size === 0 && (
         <EmptyState icon={SearchX} title="No lessons match these filters" action={<button className="text-sm text-primary hover:underline" onClick={() => setParams({}, { replace: true })}>Clear filters</button>}>
-          Try a service name such as "NSG", "Bicep", or "Backup".
+          Try a service name such as "AI Search", "MCP", or "Content Understanding".
         </EmptyState>
       )}
 
@@ -108,6 +109,12 @@ export function CurriculumPage() {
                     {m.id === currentModule && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">Current</span>}
                   </span>
                   <span className="mt-0.5 block truncate text-xs text-muted-foreground">{m.description}</span>
+                  <span className="mt-1.5 flex flex-wrap gap-1">
+                    {m.domains.map((d) => {
+                      const domain = course.meta.domains.find((x) => x.id === d)
+                      return <span key={d} className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground" title={domain?.title}>{domain?.title} · {domain?.weight}</span>
+                    })}
+                  </span>
                   <span className="mt-2 flex items-center gap-3">
                     <Bar value={st.percent} tone={st.percent === 100 ? 'success' : 'primary'} className="max-w-48" />
                     <span className="tabular text-xs whitespace-nowrap text-muted-foreground">{st.completed}/{st.total} · {st.percent}%</span>
