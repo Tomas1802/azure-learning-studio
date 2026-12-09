@@ -79,6 +79,17 @@ export const LESSONS_01_10: LessonDefinition[] = [
         answer: 1,
         explanation: 'Task-specific Foundry Tools are built for document extraction (OCR, layout, fields). Generic chat models can help, but the purpose-built services are the expected choice.',
       },
+      {
+        question: 'Trailhead Gear\'s support team and marketing team will share the same model deployments and network settings, but each team needs its own isolated files, agents, and evaluations. What should you create?',
+        options: [
+          'Two Foundry resources, each with one project',
+          'One project shared by both teams, separated by naming conventions',
+          'One Foundry resource with a separate project for each team',
+          'Two resource groups pointing at one project',
+        ],
+        answer: 2,
+        explanation: 'Projects inside one Foundry resource isolate each team\'s work while sharing the resource-level deployments, connections, and networking. Two separate resources would duplicate that shared configuration.',
+      },
     ],
   },
   {
@@ -132,6 +143,12 @@ export const LESSONS_01_10: LessonDefinition[] = [
         ],
         answer: 0,
         explanation: 'Model router is deployed like a model and chooses an underlying model per request, so simple prompts can go to cheaper models.',
+      },
+      {
+        question: 'Trailhead Assistant must let customers upload a photo of damaged gear and describe the damage in the reply. Which type of model should you shortlist?',
+        options: ['A text-only small language model', 'An embedding model', 'Azure AI Translator', 'A multimodal model that accepts image input'],
+        answer: 3,
+        explanation: 'Only a multimodal (vision-capable) model can reason over the image and generate a description. A text-only SLM is cheaper but cannot read the photo at all.',
       },
     ],
   },
@@ -251,6 +268,17 @@ export const LESSONS_01_10: LessonDefinition[] = [
         answer: 1,
         explanation: 'DefaultAzureCredential tries a chain of credential sources: environment, managed identity, developer tools such as Azure CLI. The same code works locally and in Azure.',
       },
+      {
+        question: 'Trailhead Gear\'s security team requires that the Foundry resource is reachable only from the company virtual network, never over the public internet. What should you configure?',
+        options: [
+          'A private endpoint with private DNS, and public network access disabled',
+          'Rotate API keys monthly and store them in Key Vault',
+          'A managed identity for the app',
+          'A content filter on the deployment',
+        ],
+        answer: 0,
+        explanation: 'Private endpoints plus disabled public access keep traffic on the private network. Key Vault and managed identity improve how callers authenticate, but they do not restrict where the endpoint can be reached from.',
+      },
     ],
   },
   {
@@ -301,6 +329,17 @@ export const LESSONS_01_10: LessonDefinition[] = [
         answer: 1,
         explanation: 'Streaming doesn\'t reduce total tokens or cost, but tokens appear as they are generated, so the app feels much faster.',
       },
+      {
+        question: 'Your Trailhead Assistant chat loop uses the Chat Completions API. On the second turn, the model has no memory of the product the customer named in the first turn. What is the most likely cause?',
+        options: [
+          'The temperature is set too low',
+          'The deployment has run out of quota',
+          'The app is not sending the earlier messages, because the Chat Completions API is stateless',
+          'A content filter removed the first turn',
+        ],
+        answer: 2,
+        explanation: 'Chat Completions keeps no state between calls, so the app must resend the relevant history each turn. Quota problems return 429 errors rather than silently dropping context.',
+      },
     ],
   },
   {
@@ -350,6 +389,12 @@ export const LESSONS_01_10: LessonDefinition[] = [
         answer: 0,
         explanation: 'Lower temperature reduces randomness, which suits extraction and classification. Higher values suit creative generation.',
       },
+      {
+        question: 'Trailhead Assistant follows the answer format for normal return questions but gets edge cases wrong, such as opened or custom-ordered items. What is the cheapest change that usually fixes this first?',
+        options: ['Fine-tune the model on return conversations', 'Increase top_p', 'Raise max_tokens', 'Add a few-shot example for each edge case to the prompt'],
+        answer: 3,
+        explanation: 'Few-shot examples teach format and edge-case handling with no training cost. Fine-tuning is the heavier option to try only if prompting cannot get there.',
+      },
     ],
   },
   {
@@ -397,6 +442,17 @@ export const LESSONS_01_10: LessonDefinition[] = [
         options: ['Unlimited iterations so the task always finishes', 'A maximum iteration count plus explicit tool-error handling', 'Removing the system message', 'Disabling streaming'],
         answer: 1,
         explanation: 'Bounding iterations prevents runaway loops and cost. Handling tool errors keeps the conversation recoverable.',
+      },
+      {
+        question: 'A signed-in customer asks Trailhead Assistant about order 1042, which belongs to a different customer. The model returns a valid get_order_status call for 1042. What should happen?',
+        options: [
+          'Your code checks that the order belongs to the signed-in user before running the function',
+          'Run the call, because the system message tells the model to protect privacy',
+          'Rely on the content filter to block the response',
+          'Switch to a reasoning model so it refuses on its own',
+        ],
+        answer: 0,
+        explanation: 'Authorization belongs in application code, not in the prompt. A valid tool call only means the arguments are well formed, not that this user is allowed to see the data.',
       },
     ],
   },
@@ -456,6 +512,12 @@ export const LESSONS_01_10: LessonDefinition[] = [
         answer: 1,
         explanation: 'Reflection asks a model to critique a draft and revise it. It improves quality and catches errors at the cost of extra calls.',
       },
+      {
+        question: 'Trailhead Gear wants every reply in a strict brand voice and response structure. Prompt engineering and few-shot examples have stayed inconsistent at scale, and the team has 1,000 high-quality example conversations. The facts themselves rarely change. Which technique should you evaluate next?',
+        options: ['RAG over the brand guidelines', 'A higher temperature', 'Fine-tuning on the example conversations', 'Model router'],
+        answer: 2,
+        explanation: 'Fine-tuning teaches consistent style and format from examples, which is what is failing here. RAG adds knowledge, but the problem is behavior, not missing facts.',
+      },
     ],
   },
   {
@@ -506,6 +568,17 @@ export const LESSONS_01_10: LessonDefinition[] = [
         options: ['To reduce token costs', 'To catch quality or safety regressions before deployment', 'Because deployments fail without it', 'To generate training data'],
         answer: 1,
         explanation: 'Prompt or model changes can silently degrade answers. Automated evaluations against a fixed dataset make regressions visible and blocking.',
+      },
+      {
+        question: 'Someone changed Trailhead Assistant\'s production model deployment by hand in the portal, and production no longer matches test. How should you prevent this drift?',
+        options: [
+          'Document the manual portal steps in a wiki',
+          'Give every developer Owner on the production subscription',
+          'Take screenshots of each environment after changes',
+          'Define the resource, project, and deployments in Bicep and change them only through the pipeline',
+        ],
+        answer: 3,
+        explanation: 'Infrastructure as code deployed by the pipeline makes every environment reproducible from source control. Manual steps, even well documented, drift over time.',
       },
     ],
   },

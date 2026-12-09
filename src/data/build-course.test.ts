@@ -56,9 +56,9 @@ describe('AI-103 course definition', () => {
     }
   })
 
-  it('has a knowledge check on every non-assessment lesson, with valid answers and explanations', () => {
+  it('has a 3+ question exam debrief on every non-assessment lesson, with valid answers and explanations', () => {
     for (const l of course.lessons) {
-      if (l.kind !== 'assessment') expect(l.knowledgeChecks.length, `Day ${l.day}`).toBeGreaterThan(0)
+      if (l.kind !== 'assessment') expect(l.knowledgeChecks.length, `Day ${l.day}`).toBeGreaterThanOrEqual(3)
       for (const q of l.knowledgeChecks) {
         expect(q.answer).toBeGreaterThanOrEqual(0)
         expect(q.answer).toBeLessThan(q.options.length)

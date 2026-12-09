@@ -11,6 +11,7 @@ import type {
   ResourceLink,
 } from './types'
 
+export const MIN_DEBRIEF = 3
 export const LESSON_MINUTES = 90
 
 /** Hosts course links may point to. Anything else is reported, so a typo or guessed URL can't slip in. */
@@ -58,7 +59,7 @@ export function buildCourse(def: CourseDefinition): { course: Course; issues: Co
     if (l.resources.length === 0) issues.push({ level: 'error', where, message: 'Lesson has no resources' })
     if (l.theory.length === 0) issues.push({ level: 'error', where, message: 'Lesson has no theory' })
     if (l.task.steps.length === 0 || !l.task.outcome.trim()) issues.push({ level: 'error', where, message: 'Hands-on task needs steps and an expected outcome' })
-    if (l.kind !== 'assessment' && (l.checks?.length ?? 0) === 0) issues.push({ level: 'warning', where, message: 'No knowledge check' })
+    if (l.kind !== 'assessment' && (l.checks?.length ?? 0) < MIN_DEBRIEF) issues.push({ level: 'error', where, message: `Exam debrief needs at least ${MIN_DEBRIEF} questions` })
     l.resources.forEach((r) => checkUrl(r.url, where, issues))
     l.checks?.forEach((q, qi) => {
       if (q.answer < 0 || q.answer >= q.options.length) issues.push({ level: 'error', where, message: `Knowledge check ${qi + 1} has an invalid answer index` })

@@ -53,6 +53,12 @@ export const LESSONS_40_45: LessonDefinition[] = [
         answer: 1,
         explanation: 'Neural custom models handle layout variation. Template models expect consistent layouts.',
       },
+      {
+        question: 'Trailhead trained separate custom models for three warranty-card formats and wants one endpoint that picks the right model for each card. What should you use?',
+        options: ['Prebuilt receipt model', 'Read model', 'A single custom template model', 'A composed model'],
+        answer: 3,
+        explanation: 'A composed model routes each document to the best matching custom model. One template model expects a single fixed layout.',
+      },
     ],
   },
   {
@@ -96,6 +102,18 @@ export const LESSONS_40_45: LessonDefinition[] = [
         answer: 1,
         explanation: 'Content Understanding produces markdown designed for downstream reasoning, plus schema-defined grounded fields.',
       },
+      {
+        question: 'Your warranty analyzer needs a one-sentence defect summary written by the analyzer, not text copied from the document. Which field method fits?',
+        options: ['Extract', 'Classify', 'Generate', 'Layout'],
+        answer: 2,
+        explanation: 'Generate fields produce new values such as summaries. Extract returns text found in the document, and classify picks from defined categories.',
+      },
+      {
+        question: 'Trailhead wants one schema-driven extraction approach for warranty PDFs, claim photos, and recorded support calls. What fits best?',
+        options: ['Content Understanding analyzers', 'Document Intelligence prebuilt receipt model', 'Translator', 'The Document Intelligence layout model'],
+        answer: 0,
+        explanation: 'Content Understanding handles documents, images, audio, and video with schema-defined fields. Document Intelligence focuses on documents only.',
+      },
     ],
   },
   {
@@ -137,6 +155,18 @@ export const LESSONS_40_45: LessonDefinition[] = [
         options: ['Paste the PDF bytes into the system message', 'Call an extraction pipeline exposed as a tool and use its structured output', 'Fine-tune the model on the document', 'Translate it first'],
         answer: 1,
         explanation: 'Exposing extraction as a tool keeps the agent\'s context clean and returns structured, grounded data.',
+      },
+      {
+        question: 'Your Python code starts an analysis with the warranty analyzer. How should it get the result?',
+        options: ['Expect the fields in the initial response', 'Resubmit the request every second', 'Put a callback URL in the prompt', 'Poll the returned operation until it completes, then read the result'],
+        answer: 3,
+        explanation: 'Content Understanding analysis is an asynchronous operation that you poll until it succeeds. Resubmitting creates duplicate, billed work.',
+      },
+      {
+        question: 'You are indexing warranty documents into the Project 2 search index for RAG. How should you chunk them?',
+        options: ['Fixed 500-character chunks of raw OCR text', 'Use Content Understanding (or the Document Layout skill) during ingestion for structure-aware chunks', 'Translate everything first', 'Store the PDFs in Blob Storage with no index'],
+        answer: 1,
+        explanation: 'Structure-aware chunking keeps sections and tables together, which improves retrieval. Fixed-size chunks split content mid-table or mid-section.',
       },
     ],
   },
@@ -187,6 +217,12 @@ export const LESSONS_40_45: LessonDefinition[] = [
         options: ['Provisioned throughput sized for peak', 'Pay-as-you-go (Standard / Global Standard) deployments', 'Several PTU deployments in different regions', 'Fine-tuned hosted models'],
         answer: 1,
         explanation: 'Pay-per-token suits low or variable utilization. PTU pays off only at sustained high utilization.',
+      },
+      {
+        question: 'During a Trailhead sale, the model deployment starts returning 429 errors. Besides the throttling alert, what should the app do?',
+        options: ['Fail the request immediately', 'Increase max_tokens', 'Retry with exponential backoff, honor retry-after, and fall back to another deployment or region', 'Turn off tracing to save capacity'],
+        answer: 2,
+        explanation: '429 means throttling, so backoff plus fallback keeps the app working. Failing fast or raising max_tokens makes the user experience worse.',
       },
     ],
   },

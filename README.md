@@ -46,14 +46,14 @@ The app opens at **http://localhost:5173**. Always use the same address, because
 
 Exam weights: Plan and manage 25–30%, Generative AI and agents 30–35%, and Computer vision, Text analysis, and Information extraction 10–15% each.
 
-Every lesson has:
+Lessons are **build-first**. Each one has:
 
-- an objective and the essential theory,
-- verified links: the Microsoft Learn module, the official MicrosoftLearning lab, and docs,
-- a hands-on task (as a checklist) with an expected outcome,
+- **Your mission:** what to build for the project, as a checklist, with a "done when" check,
 - lab requirements: Azure resources, permissions, potential charges, a free or local alternative, and clean-up steps,
-- a knowledge check (original practice questions, not official exam questions),
-- the exam skills it covers, plus `.NET` notes where they help.
+- verified links to build with: the Microsoft Learn module, the official MicrosoftLearning lab, and docs,
+- **Concepts you'll need:** the essential theory, collapsed until you want it, plus `.NET` notes where they help,
+- **Build log:** notes on what you built, plus a quick "what broke / why / fix" form that adds each failure to the Mistake Journal,
+- **Exam debrief:** 3 scenario questions tied to what you built (original practice questions, not official exam questions), and the exam skills covered.
 
 Day 1 is the official **Practice Assessment**, which tests knowledge. Day 45 is the **Exam Sandbox**, which only demonstrates the exam interface. Labs use Python, like the exam. All data is synthetic (a fictional retailer, "Trailhead Gear").
 

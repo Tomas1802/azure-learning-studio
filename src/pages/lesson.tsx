@@ -3,11 +3,10 @@ import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { Panel } from '@/components/common'
-import { ErrorEntryDialog } from '@/components/error-entry-dialog'
 import { CourseNav } from '@/components/lesson/course-nav'
 import { StudyChecklist } from '@/components/lesson/checklist'
 import { KnowledgeCheck } from '@/components/lesson/knowledge-check'
-import { NotesEditor } from '@/components/lesson/notes-editor'
+import { BuildLog } from '@/components/lesson/build-log'
 import { ResourceCard } from '@/components/lesson/resource-card'
 import { TimerPanel } from '@/components/lesson/timer-panel'
 import { LabRequirementsPanel } from '@/components/lesson/lab-requirements'
@@ -74,8 +73,8 @@ function CompletionCard({ lesson, status, completedAt, nextId }: { lesson: Lesso
     <div className="rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex-1">
-          <p className="font-semibold">Finished studying?</p>
-          <p className="text-xs text-muted-foreground">Mark the lesson complete once you've met its objective. Opening resources never completes a lesson automatically.</p>
+          <p className="font-semibold">Mission complete?</p>
+          <p className="text-xs text-muted-foreground">Mark it complete once the 'Done when' check passes and you've done the debrief. Opening resources never completes a lesson automatically.</p>
         </div>
         <Button size="lg" className="h-10 px-4" onClick={() => void change('completed')}>
           <CheckCircle2 data-icon="inline-start" /> Mark as complete
@@ -90,7 +89,6 @@ export function LessonPage() {
   const lesson = getLesson(lessonId)
   const data = useStudioData()
   const [navOpen, setNavOpen] = useState(false)
-  const [errorOpen, setErrorOpen] = useState(false)
 
   if (!lesson) return <NotFoundPage message={`There is no lesson with the ID "${lessonId}".`} />
 
@@ -100,7 +98,7 @@ export function LessonPage() {
   const status = statusOf(lesson, data.progressMap)
   const { prev, next } = adjacentLessons(lesson.id)
   const lastAttempt = data.quizAttempts.filter((a) => a.lessonId === lesson.id).sort((a, b) => b.answeredAt.localeCompare(a.answeredAt))[0]
-  const lessonErrors = data.errors.filter((e) => e.lessonId === lesson.id && e.status !== 'resolved').length
+  const lessonFailures = data.errors.filter((e) => e.lessonId === lesson.id)
   const position = course.lessons.indexOf(lesson) + 1
 
   const onStatus = async (s: LessonStatus) => {
@@ -160,28 +158,23 @@ export function LessonPage() {
               </div>
             </div>
 
-            <Section icon={Sparkles} title="How to approach this lesson" id="guide">
-              <p className="rounded-2xl border-l-2 border-primary bg-accent/40 px-5 py-4 text-[15px] leading-relaxed">{lesson.guide}</p>
+            <Section icon={Hammer} title="Your mission" id="mission">
+              <Panel className="border-primary/25 bg-gradient-to-br from-primary/[0.04] to-card">
+                <p className="mb-1 text-base font-semibold">{lesson.task.summary}</p>
+                <p className="mb-4 flex items-start gap-2 text-sm text-muted-foreground"><Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />{lesson.guide}</p>
+                <StudyChecklist lessonId={lesson.id} items={lesson.checklist} done={record?.checklist ?? []} />
+                <div className="mt-4 flex items-start gap-2 rounded-xl bg-success/8 px-4 py-3 text-sm">
+                  <Flag className="mt-0.5 size-4 shrink-0 text-success" />
+                  <span><span className="font-medium">Done when: </span>{lesson.task.outcome}</span>
+                </div>
+              </Panel>
             </Section>
 
-            <Section icon={Lightbulb} title="Essential theory" id="theory">
-              <ul className="space-y-2.5">
-                {lesson.theory.map((t, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
-                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-              {lesson.dotnet && (
-                <p className="mt-4 flex items-start gap-2 rounded-xl border bg-card px-4 py-3 text-sm">
-                  <Code2 className="mt-0.5 size-4 shrink-0 text-indigo" />
-                  <span><span className="font-medium">.NET note: </span>{lesson.dotnet}</span>
-                </p>
-              )}
+            <Section icon={lesson.costWarning ? TriangleAlert : ShieldCheck} title="Before you start: lab requirements and cost" id="lab">
+              <LabRequirementsPanel lab={lesson.lab} />
             </Section>
 
-            <Section icon={BookMarked} title="Learning resources" id="resources">
+            <Section icon={BookMarked} title="Build with these" id="resources">
               <div className="grid gap-3">
                 {lesson.resources.map((r, i) => (
                   <ResourceCard key={r.url} link={r} role={i === 0 ? 'Start here' : undefined} emphasis={i === 0} />
@@ -190,24 +183,33 @@ export function LessonPage() {
               <p className="mt-2 text-[11px] text-muted-foreground">Resources open on their original sites in a new tab. Microsoft Learn and the lab guides can't be embedded here.</p>
             </Section>
 
-            <Section icon={Hammer} title="Hands-on task" id="task">
-              <Panel>
-                <p className="mb-4 text-sm font-medium">{lesson.task.summary}</p>
-                <StudyChecklist lessonId={lesson.id} items={lesson.checklist} done={record?.checklist ?? []} />
-                <div className="mt-4 flex items-start gap-2 rounded-xl bg-success/8 px-4 py-3 text-sm">
-                  <Flag className="mt-0.5 size-4 shrink-0 text-success" />
-                  <span><span className="font-medium">Expected outcome: </span>{lesson.task.outcome}</span>
-                </div>
-              </Panel>
+            <Section icon={Lightbulb} title="Concepts you'll need" id="theory">
+              <details className="group rounded-2xl border bg-card px-5 py-4">
+                <summary className="cursor-pointer text-sm font-medium marker:text-primary">Stuck, or want the why? Open the {lesson.theory.length} key concepts</summary>
+                <ul className="mt-4 space-y-2.5">
+                  {lesson.theory.map((t, i) => (
+                    <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
+                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                {lesson.dotnet && (
+                  <p className="mt-4 flex items-start gap-2 rounded-xl border bg-background px-4 py-3 text-sm">
+                    <Code2 className="mt-0.5 size-4 shrink-0 text-indigo" />
+                    <span><span className="font-medium">.NET note: </span>{lesson.dotnet}</span>
+                  </p>
+                )}
+              </details>
             </Section>
 
-            <Section icon={lesson.costWarning ? TriangleAlert : ShieldCheck} title="Lab requirements and cost" id="lab">
-              <LabRequirementsPanel lab={lesson.lab} />
+            <Section icon={NotebookPen} title="Build log" id="log">
+              <BuildLog lessonId={lesson.id} failures={lessonFailures} />
             </Section>
 
             {lesson.knowledgeChecks.length > 0 && (
-              <Section icon={Target} title="Quick knowledge check" id="quiz">
-                <Panel>
+              <Section icon={GraduationCap} title="Exam debrief" id="quiz">
+                <Panel description="You built it. Now answer it the way the exam asks.">
                   <KnowledgeCheck key={lesson.id} lessonId={lesson.id} checks={lesson.knowledgeChecks} lastAttempt={lastAttempt} />
                 </Panel>
               </Section>
@@ -235,15 +237,6 @@ export function LessonPage() {
             <Panel title="Study timer">
               <TimerPanel lessonId={lesson.id} sessions={data.sessions} plannedMinutes={lesson.estimatedMinutes} />
             </Panel>
-            <Panel title={<span className="flex items-center gap-2"><NotebookPen className="size-4" /> My notes</span>}>
-              <NotesEditor lessonId={lesson.id} />
-            </Panel>
-            <Panel title="Mistake journal" description={lessonErrors ? `${lessonErrors} open ${lessonErrors === 1 ? 'mistake' : 'mistakes'} for this lesson` : 'Got something wrong? Capture it while it is fresh.'}>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="flex-1" onClick={() => setErrorOpen(true)}>Log a mistake</Button>
-                {lessonErrors > 0 && <Link to={`/journal?tab=mistakes&lesson=${lesson.id}`} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>View</Link>}
-              </div>
-            </Panel>
             <Panel title={<span className="flex items-center gap-2"><GraduationCap className="size-4" /> Exam skills covered</span>} description={`${course.meta.code} skills measured`}>
               <ul className="space-y-2">
                 {lesson.skills.map((s) => {
@@ -261,7 +254,6 @@ export function LessonPage() {
           </aside>
         </div>
       </div>
-      <ErrorEntryDialog open={errorOpen} onOpenChange={setErrorOpen} defaultLessonId={lesson.id} />
     </div>
   )
 }
