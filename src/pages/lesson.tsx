@@ -234,8 +234,8 @@ export function LessonPage() {
           </article>
 
           <aside className="space-y-4 xl:sticky xl:top-20 xl:self-start" aria-label="Study tools">
-            <Panel title="Study timer">
-              <TimerPanel lessonId={lesson.id} sessions={data.sessions} plannedMinutes={lesson.estimatedMinutes} />
+            <Panel title="Pomodoro timer">
+              <TimerPanel lessonId={lesson.id} sessions={data.sessions} />
             </Panel>
             <Panel title={<span className="flex items-center gap-2"><GraduationCap className="size-4" /> Exam skills covered</span>} description={`${course.meta.code} skills measured`}>
               <ul className="space-y-2">

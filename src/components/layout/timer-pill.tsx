@@ -6,7 +6,7 @@ import { getLesson } from '@/data/course'
 
 /** Compact indicator in the top bar while a study session is active anywhere in the app. */
 export function TimerPill() {
-  const { state, elapsedSec, pause, resume } = useTimer()
+  const { state, remainingSec, pause, resume } = useTimer()
   if (!state) return null
   const lesson = getLesson(state.lessonId)
   const running = state.runningSince !== null
@@ -16,7 +16,7 @@ export function TimerPill() {
       <Link to={`/lesson/${state.lessonId}`} className="hidden px-1 hover:underline sm:inline">
         Day {lesson?.day}
       </Link>
-      <span className="tabular font-mono font-medium" aria-live="off">{formatClock(elapsedSec)}</span>
+      <span className="tabular font-mono font-medium" aria-live="off">{formatClock(remainingSec)}</span>
       <button
         type="button"
         onClick={running ? pause : resume}
