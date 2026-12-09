@@ -1,4 +1,5 @@
-import { Pause, Play, Square, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, Pause, Play, Square, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { getLesson } from '@/data/course'
@@ -73,5 +74,38 @@ export function TimerPanel({ lessonId, sessions }: { lessonId: string; sessions:
       </dl>
       <p className="mt-2 text-[11px] text-muted-foreground">Chimes 3 times when time is up and saves the session. Stopping early saves the time so far.</p>
     </div>
+  )
+}
+
+const COLLAPSED_KEY = 'pomodoroCollapsed'
+
+/** Collapsible pomodoro card. Collapsed, it still shows the countdown and a play/pause button. */
+export function PomodoroCard({ lessonId, sessions }: { lessonId: string; sessions: StudySession[] }) {
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === '1')
+  const { state, remainingSec, minutes, start, pause, resume } = useTimer()
+  const toggle = () => setCollapsed((c) => { localStorage.setItem(COLLAPSED_KEY, c ? '0' : '1'); return !c })
+  const mine = state?.lessonId === lessonId
+  const running = mine && state.runningSince !== null
+
+  return (
+    <section className="rounded-2xl border bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.03)]">
+      <div className="flex items-center gap-2">
+        <h2 className="text-sm font-semibold">Pomodoro</h2>
+        {collapsed && (
+          <>
+            <span className={cn('tabular ml-auto font-mono text-lg font-medium', !mine && 'text-muted-foreground')}>{formatClock(mine ? remainingSec : minutes * 60)}</span>
+            {(!state || mine) && (
+              <Button variant="ghost" size="icon" className="size-7" aria-label={running ? 'Pause' : 'Start or resume'} onClick={() => (running ? pause() : mine ? resume() : start(lessonId))}>
+                {running ? <Pause /> : <Play />}
+              </Button>
+            )}
+          </>
+        )}
+        <Button variant="ghost" size="icon" className={cn('size-7', !collapsed && 'ml-auto')} aria-expanded={!collapsed} aria-label={collapsed ? 'Expand timer' : 'Collapse timer'} onClick={toggle}>
+          {collapsed ? <ChevronDown /> : <ChevronUp />}
+        </Button>
+      </div>
+      {!collapsed && <div className="mt-3"><TimerPanel lessonId={lessonId} sessions={sessions} /></div>}
+    </section>
   )
 }

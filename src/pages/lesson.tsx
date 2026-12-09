@@ -1,20 +1,17 @@
-import { ArrowLeft, ArrowRight, BadgeCheck, BookMarked, CheckCircle2, Code2, Flag, GraduationCap, Hammer, Lightbulb, NotebookPen, PanelLeft, ShieldCheck, Sparkles, Target, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BadgeCheck, BookMarked, CheckCircle2, GraduationCap, PanelLeft, Target } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { Panel } from '@/components/common'
 import { CourseNav } from '@/components/lesson/course-nav'
-import { StudyChecklist } from '@/components/lesson/checklist'
 import { KnowledgeCheck } from '@/components/lesson/knowledge-check'
-import { BuildLog } from '@/components/lesson/build-log'
 import { ResourceCard } from '@/components/lesson/resource-card'
-import { TimerPanel } from '@/components/lesson/timer-panel'
-import { LabRequirementsPanel } from '@/components/lesson/lab-requirements'
+import { PomodoroCard } from '@/components/lesson/timer-panel'
 import { NativeSelect } from '@/components/native-select'
 import { Duration, KindBadge, STATUS_META, STATUS_ORDER, StatusBadge } from '@/components/status'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
-import { adjacentLessons, course, domainOfSkill, getLesson, getModule, getProject, skillTitle } from '@/data/course'
+import { adjacentLessons, course, getLesson, getModule } from '@/data/course'
 import type { Lesson, LessonStatus } from '@/data/types'
 import { setLessonStatus } from '@/db/repo'
 import { useStudioData } from '@/hooks/use-studio'
@@ -93,12 +90,10 @@ export function LessonPage() {
   if (!lesson) return <NotFoundPage message={`There is no lesson with the ID "${lessonId}".`} />
 
   const mod = getModule(lesson.moduleId)!
-  const project = getProject(lesson.projectId)
   const record = data.progressMap.get(lesson.id)
   const status = statusOf(lesson, data.progressMap)
   const { prev, next } = adjacentLessons(lesson.id)
   const lastAttempt = data.quizAttempts.filter((a) => a.lessonId === lesson.id).sort((a, b) => b.answeredAt.localeCompare(a.answeredAt))[0]
-  const lessonFailures = data.errors.filter((e) => e.lessonId === lesson.id)
   const position = course.lessons.indexOf(lesson) + 1
 
   const onStatus = async (s: LessonStatus) => {
@@ -158,53 +153,13 @@ export function LessonPage() {
               </div>
             </div>
 
-            <Section icon={Hammer} title="Your mission" id="mission">
-              <Panel className="border-primary/25 bg-gradient-to-br from-primary/[0.04] to-card">
-                <p className="mb-1 text-base font-semibold">{lesson.task.summary}</p>
-                <p className="mb-4 flex items-start gap-2 text-sm text-muted-foreground"><Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />{lesson.guide}</p>
-                <StudyChecklist lessonId={lesson.id} items={lesson.checklist} done={record?.checklist ?? []} />
-                <div className="mt-4 flex items-start gap-2 rounded-xl bg-success/8 px-4 py-3 text-sm">
-                  <Flag className="mt-0.5 size-4 shrink-0 text-success" />
-                  <span><span className="font-medium">Done when: </span>{lesson.task.outcome}</span>
-                </div>
-              </Panel>
-            </Section>
-
-            <Section icon={lesson.costWarning ? TriangleAlert : ShieldCheck} title="Before you start: lab requirements and cost" id="lab">
-              <LabRequirementsPanel lab={lesson.lab} />
-            </Section>
-
-            <Section icon={BookMarked} title="Build with these" id="resources">
+            <Section icon={BookMarked} title="Today's links" id="resources">
               <div className="grid gap-3">
                 {lesson.resources.map((r, i) => (
                   <ResourceCard key={r.url} link={r} role={i === 0 ? 'Start here' : undefined} emphasis={i === 0} />
                 ))}
               </div>
               <p className="mt-2 text-[11px] text-muted-foreground">Resources open on their original sites in a new tab. Microsoft Learn and the lab guides can't be embedded here.</p>
-            </Section>
-
-            <Section icon={Lightbulb} title="Concepts you'll need" id="theory">
-              <details className="group rounded-2xl border bg-card px-5 py-4">
-                <summary className="cursor-pointer text-sm font-medium marker:text-primary">Stuck, or want the why? Open the {lesson.theory.length} key concepts</summary>
-                <ul className="mt-4 space-y-2.5">
-                  {lesson.theory.map((t, i) => (
-                    <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
-                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ul>
-                {lesson.dotnet && (
-                  <p className="mt-4 flex items-start gap-2 rounded-xl border bg-background px-4 py-3 text-sm">
-                    <Code2 className="mt-0.5 size-4 shrink-0 text-indigo" />
-                    <span><span className="font-medium">.NET note: </span>{lesson.dotnet}</span>
-                  </p>
-                )}
-              </details>
-            </Section>
-
-            <Section icon={NotebookPen} title="Build log" id="log">
-              <BuildLog lessonId={lesson.id} failures={lessonFailures} />
             </Section>
 
             {lesson.knowledgeChecks.length > 0 && (
@@ -234,23 +189,7 @@ export function LessonPage() {
           </article>
 
           <aside className="space-y-4 xl:sticky xl:top-20 xl:self-start" aria-label="Study tools">
-            <Panel title="Pomodoro timer">
-              <TimerPanel lessonId={lesson.id} sessions={data.sessions} />
-            </Panel>
-            <Panel title={<span className="flex items-center gap-2"><GraduationCap className="size-4" /> Exam skills covered</span>} description={`${course.meta.code} skills measured`}>
-              <ul className="space-y-2">
-                {lesson.skills.map((s) => {
-                  const domain = domainOfSkill(s)
-                  return (
-                    <li key={s} className="text-xs">
-                      <span className="block text-[10px] font-medium tracking-wide text-primary uppercase">{domain?.title} · {domain?.weight}</span>
-                      <span>{skillTitle(s)}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-              {project && <p className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-xs"><span className="font-medium">Project {project.number}:</span> {project.title}</p>}
-            </Panel>
+            <PomodoroCard lessonId={lesson.id} sessions={data.sessions} />
           </aside>
         </div>
       </div>
